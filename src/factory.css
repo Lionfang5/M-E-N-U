@@ -1,0 +1,18 @@
+body { background: var(--bg); }
+.factory { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .75; pointer-events: none; }
+section { background: color-mix(in srgb, var(--card) 85%, transparent); }
+
+.belt { animation: roll 5s linear infinite; }
+.belt.back { animation-direction: reverse; }
+.tread { animation: tread 1s linear infinite; }
+.gear { animation: spin 6s linear infinite; }
+.baker { animation: hover 3s ease-in-out infinite; }
+.flutter { animation: flap .25s ease-in-out infinite alternate; }
+.drip { animation: drip 1.2s ease-in infinite; }
+.badge { animation: hover 3s ease-in-out infinite; }
+
+@keyframes roll { to { transform: translateX(100px); } }
+@keyframes tread { to { stroke-dashoffset: -20; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes hover { 50% { translate: 0 -10px; } }
+@keyframes drip { to { translate: 0 22px; opacity: 0; } }

@@ -1,0 +1,23 @@
+html { scroll-behavior: smooth; }
+
+/* frosted bar that stays on top */
+nav { position: sticky; top: 0; z-index: 2; margin-inline: -16px; padding: 12px; flex-wrap: nowrap; justify-content: safe center; overflow-x: auto; backdrop-filter: blur(16px); background: color-mix(in srgb, var(--bg) 60%, transparent); }
+nav button { white-space: nowrap; border-radius: 99px; }
+
+/* big panels that zoom in */
+section, section:nth-of-type(even) { opacity: 0; transform: translateY(60px) scale(.9); transition: opacity .7s, transform .7s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+section[data-seen], section[data-seen]:nth-of-type(even) { opacity: 1; transform: none; }
+
+/* 3D spinning cards: touch or hover to pause */
+.ring { position: relative; height: 190px; margin-top: 12px; perspective: 800px; transform-style: preserve-3d; }
+.ring li { position: absolute; left: calc(50% - 70px); top: 15px; width: 140px; height: 160px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center; border: 2px solid var(--mint); border-radius: 20px; background: linear-gradient(160deg, var(--bg), var(--card)); font-size: 1.25rem; font-weight: 700; backface-visibility: hidden; animation: orbit 12s linear infinite; }
+.ring li:only-child { animation-name: sway; animation-duration: 4s; }
+.ring .dots { display: none; }
+.ring:hover li, .ring:active li { animation-play-state: paused; }
+@keyframes orbit { from { transform: perspective(800px) translateZ(-130px) rotateY(var(--a)) translateZ(130px); } to { transform: perspective(800px) translateZ(-130px) rotateY(calc(var(--a) + 360deg)) translateZ(130px); } }
+@keyframes sway { 0%, 100% { transform: perspective(800px) rotateY(-35deg); } 50% { transform: perspective(800px) rotateY(35deg); } }
+/* with reduced motion, show a plain grid instead */
+@media (prefers-reduced-motion: reduce) {
+  .ring { height: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .ring li { position: static; }
+}
