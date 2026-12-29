@@ -1,0 +1,28 @@
+/* Theme colours live here, so step 3 only has to swap these */
+:root {
+  --bg: #2b1b35;
+  --card: #3a2747;
+  --text: #fff1dc;
+  --accent: #ff9f5a;
+  --mint: #8fe3c0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: Nunito, sans-serif; }
+main { max-width: 480px; margin: 0 auto; padding: 24px 16px 48px; }
+header { text-align: center; }
+h1, h2, button { font-family: Silkscreen, monospace; font-weight: 400; }
+h1 { color: var(--accent); font-size: 2.6rem; text-shadow: 3px 3px 0 #000; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 24px 0; }
+button {
+  background: var(--card); color: var(--text); border: 2px solid var(--mint);
+  border-radius: 8px; padding: 8px 12px; box-shadow: 0 4px 0 #000; cursor: pointer;
+}
+button:active { transform: translateY(4px); box-shadow: none; }
+button[aria-pressed="true"] { background: var(--mint); color: var(--bg); }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+section { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
+h2 { color: var(--mint); font-size: 1.2rem; margin-bottom: 8px; }
+ul { list-style: none; }
+li { display: flex; align-items: baseline; gap: 8px; padding: 8px 0; font-size: 1.1rem; }
+.dots { flex: 1; border-bottom: 2px dotted #ffffff40; }
+.price { color: var(--accent); font-weight: 700; }
